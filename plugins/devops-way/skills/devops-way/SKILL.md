@@ -1,6 +1,6 @@
 ---
 name: devops-way
-description: How to operate Kubernetes, Helm, Argo CD, Argo Rollouts and CI/CD (Jenkins, GitLab CI, GitHub Actions) safely - investigating incidents (CrashLoopBackOff, OOMKilled, 5xx, latency), upgrading charts, syncing or rolling back Argo CD apps, promoting or aborting canaries, fixing failed builds and deploy jobs, writing or reviewing Jenkinsfiles, .gitlab-ci.yml and GitHub workflows, deleting or restarting workloads, handling scanner findings (Trivy, leaked secrets) and reporting the work in a ticket. Use whenever the task runs or proposes kubectl, helm, argocd, argo rollouts or pipeline actions, edits CI configuration, touches production traffic, or asks to debug, fix, roll out or roll back a service. For Terraform code and state use the terraform-way skill instead.
+description: How to operate Kubernetes, Helm, Argo CD, Argo Rollouts and CI/CD (Jenkins, GitLab CI, GitHub Actions) safely - investigating incidents (CrashLoopBackOff, OOMKilled, 5xx, latency), upgrading charts, syncing or rolling back Argo CD apps, promoting or aborting canaries, fixing failed builds and deploy jobs, writing or reviewing Jenkinsfiles, .gitlab-ci.yml and GitHub workflows, deleting or restarting workloads, handling scanner findings (Trivy, leaked secrets) and reporting the work in a ticket. Use whenever the task runs or proposes kubectl, helm, argocd, argo rollouts or pipeline actions, edits CI configuration, touches production traffic, or asks to debug, fix, roll out or roll back a service. Out of scope: writing or changing Terraform code and Terraform state.
 ---
 
 # The DevOps Way
@@ -35,7 +35,7 @@ The most common real-world mistake is a correct command in the wrong place.
 - Team facts - which contexts are production, how changes reach each environment,
   branch and commit rules, owners - come from the repository's `CLAUDE.md`. If it
   is missing or silent on what you need, ask instead of guessing, and suggest
-  adding the answer there (a template ships with this skills library).
+  adding the answer there.
 
 - State the target: `kubectl config current-context` + namespace. Prefer explicit
   `--context <ctx> -n <ns>` (and `helm --kube-context <ctx> -n <ns>`) over relying

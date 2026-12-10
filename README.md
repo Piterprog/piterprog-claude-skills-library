@@ -10,6 +10,9 @@ investigations, rollouts. Evidence first, small blast radius, security by defaul
 | [devops-way](plugins/devops-way/skills/devops-way/SKILL.md) | Safe Kubernetes, Helm, Argo CD/Rollouts, Jenkins, GitLab CI and GitHub Actions operations, incident mode, security findings |
 | [terraform-way](plugins/terraform-way/skills/terraform-way/SKILL.md) | Safe, traceable Terraform: import ClickOps, least-privilege IAM, targeted plans, no secrets in code |
 
+Each skill is self-contained and scoped to its own area - install any subset;
+when several are installed, Claude loads only the one that matches the task.
+
 ## Install
 
 ### Option 1 - Claude Code plugin marketplace (recommended)
