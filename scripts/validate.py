@@ -20,15 +20,37 @@ SECRET_PATTERNS = [
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 
 
-def frontmatter(text):
+def frontmatter(text, path):
+    """Parse SKILL.md frontmatter strictly. Uses PyYAML when installed (CI installs it);
+    otherwise falls back to a simple parser that rejects the usual YAML traps."""
     m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
     if not m:
         return None
+    raw = m.group(1)
+    try:
+        import yaml  # noqa: PLC0415
+    except ImportError:
+        yaml = None
+    if yaml is not None:
+        try:
+            data = yaml.safe_load(raw)
+        except yaml.YAMLError as e:
+            errors.append(f"{path}: invalid YAML frontmatter: {str(e).splitlines()[0]}")
+            return {}
+        if not isinstance(data, dict):
+            errors.append(f"{path}: frontmatter is not a mapping")
+            return {}
+        return {k: str(v) for k, v in data.items()}
     fields = {}
-    for line in m.group(1).splitlines():
+    for line in raw.splitlines():
         if ":" in line and not line.startswith(" "):
             k, v = line.split(":", 1)
-            fields[k.strip()] = v.strip()
+            v = v.strip()
+            quoted = v[:1] in ("'", '"')
+            if not quoted and (": " in v or " #" in v or v[:1] in "&*!|>%@`[{"):
+                errors.append(f"{path}: frontmatter '{k.strip()}' needs quoting "
+                              "(contains ': ', ' #' or starts with a YAML indicator)")
+            fields[k.strip()] = v.strip("'\"")
     return fields
 
 
@@ -55,12 +77,14 @@ for p in market.get("plugins", []):
     if not list(pdir.glob("skills/*/SKILL.md")):
         errors.append(f"plugin {p['name']}: no skills/*/SKILL.md")
 
-for skill in ROOT.glob("plugins/*/skills/*/SKILL.md"):
-    fm = frontmatter(skill.read_text())
+for skill in list(ROOT.glob("plugins/*/skills/*/SKILL.md")) + [ROOT / "templates/skill/SKILL.md"]:
+    fm = frontmatter(skill.read_text(), skill)
     folder = skill.parent.name
     if fm is None:
         errors.append(f"{skill}: missing frontmatter")
         continue
+    if "templates" in skill.parts:
+        continue  # template: YAML must parse, placeholder name is expected
     if fm.get("name") != folder:
         errors.append(f"{skill}: name '{fm.get('name')}' != folder '{folder}'")
     if not NAME_RE.match(fm.get("name", "")):

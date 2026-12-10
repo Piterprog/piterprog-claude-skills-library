@@ -9,7 +9,7 @@
       "name": "devops-way",
       "source": "./plugins/devops-way",
       "description": "Safe Kubernetes, Helm, Argo CD/Rollouts, Jenkins, GitLab CI and GitHub Actions operations: right context, incident mode, playbooks, security findings.",
-      "version": "0.3.3"
+      "version": "0.3.4"
     },
     {
       "name": "terraform-way",
