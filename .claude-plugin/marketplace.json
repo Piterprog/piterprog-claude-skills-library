@@ -1,0 +1,21 @@
+{
+  "name": "devops-skills",
+  "description": "Skills library: DevOps workflow, Terraform and more - safe changes, investigations, rollouts.",
+  "owner": {
+    "name": "Piterprog"
+  },
+  "plugins": [
+    {
+      "name": "devops-way",
+      "source": "./plugins/devops-way",
+      "description": "Safe Kubernetes, Helm, Argo CD/Rollouts, Jenkins, GitLab CI and GitHub Actions operations: right context, incident mode, playbooks, security findings.",
+      "version": "0.3.2"
+    },
+    {
+      "name": "terraform-way",
+      "source": "./plugins/terraform-way",
+      "description": "Safe, traceable Terraform: import ClickOps, least-privilege IAM, targeted plans, no secrets in code.",
+      "version": "0.2.1"
+    }
+  ]
+}

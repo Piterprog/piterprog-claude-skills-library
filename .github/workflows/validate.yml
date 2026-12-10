@@ -1,0 +1,49 @@
+name: validate
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -I scripts/validate.py
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  install-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image:
+          - alpine:3
+          - debian:stable-slim
+          - ubuntu:24.04
+          - fedora:latest
+          - rockylinux:9
+          - amazonlinux:2023
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install all skills on ${{ matrix.image }}
+        run: |
+          docker run --rm -v "$PWD":/lib-skills:ro "${{ matrix.image }}" sh -euc '
+            sh /lib-skills/scripts/install.sh --all
+            sh /lib-skills/scripts/install.sh --force --link --all
+            mkdir -p /tmp/proj && cd /tmp/proj && sh /lib-skills/scripts/install.sh --project --all
+            for d in /lib-skills/plugins/*/skills/*/; do
+              n=$(basename "$d")
+              test -f "$HOME/.claude/skills/$n/SKILL.md"
+              test -f "/tmp/proj/.claude/skills/$n/SKILL.md"
+            done
+            echo OK'

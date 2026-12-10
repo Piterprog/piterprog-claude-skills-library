@@ -1,0 +1,10 @@
+{
+  "name": "terraform-way",
+  "description": "Safe, traceable Terraform: import ClickOps, least-privilege IAM, targeted plans, no secrets in code.",
+  "version": "0.2.1",
+  "author": {
+    "name": "Piterprog",
+    "url": "https://github.com/Piterprog"
+  },
+  "repository": "https://github.com/Piterprog/piterprog-claude-skills-library"
+}
